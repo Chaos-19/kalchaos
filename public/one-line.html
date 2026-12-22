@@ -275,10 +275,8 @@ function draw(now){
  // the last page turns to ink
  const night=i===mids.length-2?ease(Math.max(0,Math.min(1,(raw-.45)/.4))):0;
  const mix=(a,b)=>`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*night))})`;
- const pa=bgAt(i),pb=bgAt(i+1);
- const paper=[0,1,2].map(k=>Math.round(pa[k]+(pb[k]-pa[k])*t));
- const bg=mix(paper,[33,48,181]);
- document.body.classList.add('night');
+ const bg=mix([242,243,239],[33,48,181]);
+ document.body.classList.toggle('night',night>.5);
  document.body.style.backgroundColor=bg;
  document.body.style.setProperty('--veil',bg);
  g.clearRect(0,0,W,H);
@@ -298,7 +296,7 @@ function draw(now){
  const shown=still?N:Math.max(2,Math.floor(N*ease(Math.min(1,(now-start)/2600))));
  const ia=inkAt(i),ib=inkAt(i+1);
  const ink=[0,1,2].map(k=>Math.round(ia[k]+(ib[k]-ia[k])*t));
- g.strokeStyle='rgb('+ink.map((v,k)=>Math.round(v+(242-v)*.85))+')';
+ g.strokeStyle=mix([33,48,181],[242,243,239]);
  g.lineWidth=phone?1:1.25;g.globalAlpha=.86;g.lineJoin=g.lineCap='round';
  g.beginPath();g.moveTo(pos[0],pos[1]);
  for(let n=1;n<shown;n++)g.lineTo(pos[n*2],pos[n*2+1]);
