@@ -14,6 +14,10 @@
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--text);font:400 17px/1.55 Brico,system-ui,sans-serif;overflow-x:hidden}
 body.night{--text:#f2f3ef;--soft:#c9cdf5;--rule:#f2f3ef40}
+body.dark{--text:#f2f3ef;--soft:#c9cdf5;--rule:#f2f3ef40;background:#11163f}
+body.dark.night{--text:#11163f;--soft:#4b5078;--rule:#11163f26}
+#theme{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#theme:hover{color:var(--red)}
 canvas{position:fixed;inset:0;width:100vw;height:100vh;height:100lvh;pointer-events:none;z-index:0}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
 a:hover{text-decoration-color:var(--red);text-decoration-thickness:3px}
@@ -61,7 +65,7 @@ dd{color:var(--soft);font-size:15px}
 <canvas id="c" aria-hidden="true"></canvas>
 <nav>
   <a href="#top"><b>Chaos-19</b></a>
-  <div><a href="#cast">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div>
+  <div><a href="#cast">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="theme" type="button" aria-label="Toggle dark mode">Dark</button></div>
 </nav>
 <main>
 <section id="top" data-shape="tangle"><div class="t">
@@ -275,7 +279,9 @@ function draw(now){
  // the last page turns to ink
  const night=i===mids.length-2?ease(Math.max(0,Math.min(1,(raw-.45)/.4))):0;
  const mix=(a,b)=>`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*night))})`;
- const bg=mix([242,243,239],[33,48,181]);
+ const darkNow=document.body.classList.contains('dark');
+ const P=darkNow?[17,22,63]:[242,243,239],K=darkNow?[242,243,239]:[33,48,181];
+ const bg=mix(P,K);
  document.body.classList.toggle('night',night>.5);
  document.body.style.backgroundColor=bg;
  document.body.style.setProperty('--veil',bg);
@@ -296,7 +302,7 @@ function draw(now){
  const shown=still?N:Math.max(2,Math.floor(N*ease(Math.min(1,(now-start)/2600))));
  const ia=inkAt(i),ib=inkAt(i+1);
  const ink=[0,1,2].map(k=>Math.round(ia[k]+(ib[k]-ia[k])*t));
- g.strokeStyle=mix([33,48,181],[242,243,239]);
+ g.strokeStyle=mix(K,P);
  g.lineWidth=phone?1:1.25;g.globalAlpha=.86;g.lineJoin=g.lineCap='round';
  g.beginPath();g.moveTo(pos[0],pos[1]);
  for(let n=1;n<shown;n++)g.lineTo(pos[n*2],pos[n*2+1]);
@@ -322,6 +328,14 @@ addEventListener('scroll',()=>{lastScroll=performance.now();wake()},{passive:tru
 addEventListener('pointermove',wake,{passive:true});
 
 const btn=document.getElementById('hold');
+const themeBtn=document.getElementById('theme');
+let dark=localStorage.getItem('theme')==='dark';
+document.body.classList.toggle('dark',dark);themeBtn.textContent=dark?'Light':'Dark';
+themeBtn.addEventListener('click',()=>{
+ dark=!dark;localStorage.setItem('theme',dark?'dark':'light');
+ document.body.classList.toggle('dark',dark);themeBtn.textContent=dark?'Light':'Dark';
+ first=true;wake();if(still)draw(0);
+});
 const set=v=>{holding=v;btn.classList.toggle('on',v);wake();if(still){mess=v?1:0;first=true;draw(0)}};
 btn.addEventListener('pointerdown',e=>{btn.setPointerCapture(e.pointerId);set(true)});
 ['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>btn.addEventListener(n,()=>set(false)));
