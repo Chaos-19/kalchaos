@@ -1,24 +1,21 @@
-import ContactForm from "./contact-form";
-import { cast, credits, shots, skills } from "@/lib/projects";
+import ChaosField from "./field";
+import { Motif } from "./motifs";
+import { experience, facts, projects } from "@/lib/content";
 
 const nav = [
-  ["THE CAST", "#cast"],
-  ["CREDITS", "#credits"],
-  ["SPECIAL SKILLS", "#skills"],
-  ["BOOK THIS TALENT", "#book"],
+  ["Work", "#work"],
+  ["About", "#about"],
+  ["Experience", "#experience"],
+  ["Contact", "#contact"],
 ];
 
 export default function Home() {
   return (
     <>
-      <div className="grain" />
-
       <header>
         <div className="wrap">
           <nav>
-            <div className="brand">
-              <b>◆</b> UNIVERSAL CASTING CO. <span className="dimmer">// ADDIS ABABA</span>
-            </div>
+            <div className="brand">KALKIDAN GETACHEW</div>
             <div className="links">
               {nav.map(([label, href]) => (
                 <a key={href} href={href}>
@@ -26,213 +23,178 @@ export default function Home() {
                 </a>
               ))}
             </div>
-            <div className="take">CALL SHEET NO. 001</div>
+            <div className="open">OPEN TO WORK</div>
           </nav>
         </div>
       </header>
 
       <main className="wrap">
         {/* HERO */}
-        <section className="hero" style={{ borderBottom: "none" }}>
-          <div className="kicker">
-            <span>●</span> NOW CASTING · FULL-STACK ENGINEER · REMOTE OR ADDIS ABABA
-          </div>
-          <div className="clapper">
-            <div className="clap-strip" />
-            <div className="clap-body">
-              <div className="clap-main">
-                <h1>
-                  Casting
-                  <br />
-                  call<em>!</em>
-                </h1>
-                <div className="sub">
-                  For the role of <b>full-stack engineer</b>. One applicant so far, and he built a casting platform used by real talent and agencies across East Africa.
-                </div>
-                <div className="stamp">approved · take 2026</div>
-                <div className="cta">
-                  <a className="btn solid" href="#cast">
-                    READ THE CALL SHEET ↧
-                  </a>
-                  <a className="btn line" href="#book">
-                    BOOK THIS TALENT →
-                  </a>
-                </div>
-              </div>
-              <div className="clap-side">
-                <div className="row"><span>SCENE</span><span>001</span></div>
-                <div className="row"><span>TAKE</span><span>2026</span></div>
-                <div className="row"><span>ROLE</span><span>FULL-STACK ENGINEER</span></div>
-                <div className="row"><span>LEAD</span><span>UNIVERSAL CAST <span className="live">● LIVE</span></span></div>
-                <div className="row"><span>LOCATION</span><span>ADDIS ABABA, ET (UTC+3)</span></div>
-                <div className="row"><span>AVAILABILITY</span><span>OPEN</span></div>
-                <div className="row"><span>DIRECTOR</span><span>KALKIDAN GETACHEW</span></div>
-              </div>
-            </div>
-          </div>
-
-          <div className="marquee">
+        <section className="hero">
+          <div className="hero-grid">
             <div>
-              {[0, 1].map((n) => (
-                <span key={n}>
-                  <span>NOW SHOWING</span><b>★</b>
-                  <span>UNIVERSAL CAST · LIVE ON GOOGLE PLAY · 4.4★</span><b>★</b>
-                  <span>CARRYMATE: THE MARKETPLACE</span><b>★</b>
-                  <span>NGPAD + TUTORIAL API</span><b>★</b>
-                  <span>FACE FINDER BOT</span><b>★</b>
-                  <span>YT-DOWNLOADER · 19 STARS</span><b>★</b>
-                  <span>LABOR MARKET INTELLIGENCE · IN PROGRESS</span><b>★</b>
-                </span>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* THE CAST */}
-        <section id="cast">
-          <div className="sec-label">01 // THE CAST</div>
-          <h2>Starring</h2>
-          <div className="sec-note">
-            Every project has a role. Here is the cast, headshots included (the Universal Cast shots come straight from the Play Store listing).
-          </div>
-
-          <div className="featured">
-            <div className="card-paper">
-              <div className="id">
-                <span>LEAD ROLE · ID 000</span>
-                <span>FEATURED</span>
+              <div className="kicker">
+                FULL-STACK ENGINEER · <b>ADDIS ABABA, ET</b> · EAT (UTC+3)
               </div>
-              <h3>
-                Universal Cast <small>[ WEB + ANDROID ]</small>
-              </h3>
-              <div className="as-line">AS: THE PLATFORM THAT SHIPS</div>
-              <p>
-                Casting platform for East Africa, connecting actors, models, dancers, singers, influencers and crew with agencies, casting directors and production houses. Sole developer: Flutter app, NestJS backend, Next.js admin, production deployment.
+              <h1>
+                Calm on the surface.
+                <br />
+                <em>Chaos</em> underneath.
+              </h1>
+              <p className="lede">
+                I&apos;m Kalkidan. I build products end to end: <b>mobile, backend, data, deployment</b>. Most of my work ships to real users in East Africa, and my best-known piece is Universal Cast, a casting platform live on web and Android.
               </p>
-              <div className="tags">
-                <span className="tag hot">● LIVE</span>
-                <span className="tag">FLUTTER</span>
-                <span className="tag">NESTJS</span>
-                <span className="tag">NEXT.JS</span>
-                <span className="tag">POSTGRESQL</span>
-                <span className="tag">DOCKER</span>
-              </div>
-              <div className="flinks">
-                <a href="https://universalcast.net" target="_blank" rel="noopener">
-                  ↗ UNIVERSALCAST.NET
+              <div className="cta">
+                <a className="btn ink" href="#work">
+                  See the work ↓
                 </a>
-                <a href="https://play.google.com/store/apps/details?id=com.chaosdev.universalcast" target="_blank" rel="noopener">
-                  ↗ GOOGLE PLAY
+                <a className="btn ghost" href="#contact">
+                  Open to work →
                 </a>
               </div>
             </div>
-            <div className="poster">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/play/shot1.jpg" alt="Universal Cast app screenshot" />
-              <div className="cap">HEADSHOT · FROM THE OFFICIAL LISTING</div>
+            <div className="field-box">
+              <ChaosField />
+              <div className="field-cap">
+                <span>FIG. 1: CHAOS FIELD, REACTIVE</span>
+                <span className="dot">●</span>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div className="strip-wrap">
-            <div className="strip">
-              {shots.map((src, i) => (
-                <div className="phone" key={src}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={src} alt={`Universal Cast screenshot ${i + 2}`} />
+        {/* ABOUT */}
+        <section id="about">
+          <div className="sec-top">
+            <div className="sec-no">01 / ABOUT</div>
+            <h2>The quiet part is on purpose.</h2>
+          </div>
+          <div className="about">
+            <div>
+              <p>
+                I like systems I can understand all the way down. That&apos;s why I end up doing the whole thing: the Flutter app, the NestJS backend, the database policies, the admin panel, the deployment.
+              </p>
+              <p>
+                The chaos is the range. In one year I&apos;ve written TypeScript, Python, Dart, Kotlin and SQL, shipped a casting platform, a luggage marketplace, a face-search bot and a Django API. The calm is how it ships: validated on the server, secured in the database, documented.
+              </p>
+              <p>I started on Termux, a terminal on Android, and never really left the command line.</p>
+            </div>
+            <div className="facts">
+              {facts.map(([k, v]) => (
+                <div key={k}>
+                  <span>{k}</span>
+                  <b>{v}</b>
                 </div>
               ))}
             </div>
-            <div className="strip-cap">THE LEAD · UNIVERSAL CAST · SCENES FROM THE ANDROID APP</div>
           </div>
+        </section>
 
-          <div className="cast" style={{ marginTop: 22 }}>
-            {cast.map((m) => (
-              <div className="actor" key={m.name}>
-                <div className="no">
-                  <span>{m.no}</span>
-                  <span className={"st" + (m.wip ? " wip" : "")}>{m.status}</span>
+        {/* WORK */}
+        <section id="work">
+          <div className="sec-top">
+            <div className="sec-no">02 / WORK</div>
+            <h2>Each project, its own animal.</h2>
+            <div className="sec-note">No shared template. Every mark below is drawn for what the project actually does.</div>
+          </div>
+          <div className="work">
+            {projects.map((p) => (
+              <article className="card" key={p.title}>
+                <div className="motif">
+                  <Motif name={p.motif} />
                 </div>
-                <h4>{m.name}</h4>
-                <div className="as">{m.as}</div>
-                <p>{m.desc}</p>
-                <div className="a-links">
-                  {m.links.length === 0 ? (
-                    <span className="dimlink">↗ PRIVATE</span>
-                  ) : (
-                    m.links.map((l) => (
-                      <a key={l.href} href={l.href} target="_blank" rel="noopener">
-                        ↗ {l.label}
-                      </a>
-                    ))
-                  )}
+                <div>
+                  <div className="idx">
+                    <span>{p.idx}</span>
+                    <span className={"st" + (p.wip ? " wip" : "")}>{p.status}</span>
+                  </div>
+                  <h3>{p.title}</h3>
+                  <div className="role">{p.role}</div>
+                  <div className="links">
+                    {p.links.length === 0 ? (
+                      <span className="none">Private</span>
+                    ) : (
+                      p.links.map((l) => (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener">
+                          {l.label} ↗
+                        </a>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* EXPERIENCE */}
+        <section id="experience">
+          <div className="sec-top">
+            <div className="sec-no">03 / EXPERIENCE</div>
+            <h2>Where the range was built.</h2>
+          </div>
+          <div className="exp">
+            {experience.map((e) => (
+              <div className="exp-row" key={e.role + e.co}>
+                <div className="yr">{e.yr}</div>
+                <div className="what">
+                  {e.role}
+                  <small>{e.desc}</small>
+                </div>
+                <div className="co">
+                  {e.co} {e.live ? <span className="live">●</span> : null}
                 </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* CREDITS */}
-        <section id="credits">
-          <div className="sec-label">02 // CREDITS</div>
-          <h2>Previous productions</h2>
-          <div className="credits">
-            {credits.map((c) => (
-              <div className={"credit" + (c.now ? " now" : "")} key={c.role}>
-                <div className="yr">{c.yr}</div>
-                <div className="role">
-                  {c.role}
-                  <small>{c.desc}</small>
-                </div>
-                <div className="co">{c.co}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* SKILLS */}
-        <section id="skills">
-          <div className="sec-label">03 // SPECIAL SKILLS</div>
-          <h2>Range</h2>
-          <div className="sec-note">What the talent can do on camera without a double.</div>
-          <div className="skills">
-            {skills.map((g) => (
-              <div className="skillbox" key={g.title}>
-                <h5>{g.title}</h5>
-                <div className="chips">
-                  {g.items.map((s) => (
-                    <span className="chip" key={s}>
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* BOOK */}
-        <section id="book" style={{ borderBottom: "none" }}>
-          <div className="sec-label">04 // BOOK THIS TALENT</div>
-          <h2>Open for the next production</h2>
-          <div className="book">
+        {/* CONTACT */}
+        <section id="contact" style={{ borderBottom: "none" }}>
+          <div className="contact">
             <div>
-              <p className="booknote">Contract commissions and full-time roles. Direct line:</p>
-              <div className="lines">
-                <a href="mailto:kalgetachew375@gmail.com"><span>EMAIL</span><span>kalgetachew375@gmail.com</span></a>
-                <a href="https://github.com/Chaos-19" target="_blank" rel="noopener"><span>GITHUB</span><span>@Chaos-19 ↗</span></a>
-                <a href="https://www.linkedin.com/in/kalkidan-getachew-bab252230" target="_blank" rel="noopener"><span>LINKEDIN</span><span>kalkidan-getachew ↗</span></a>
-                <a href="https://t.me/Chaos831" target="_blank" rel="noopener"><span>TELEGRAM</span><span>@Chaos831 ↗</span></a>
+              <div className="sec-no" style={{ marginBottom: 8 }}>
+                04 / CONTACT
+              </div>
+              <h2>Send the brief.</h2>
+              <p>Contract or full-time, remote or Addis Ababa. I answer in English or Amharic.</p>
+              <div className="list">
+                <a href="mailto:kalgetachew375@gmail.com">
+                  <span>Email</span>
+                  <span>kalgetachew375@gmail.com</span>
+                </a>
+                <a href="https://github.com/Chaos-19" target="_blank" rel="noopener">
+                  <span>GitHub</span>
+                  <span>@Chaos-19 ↗</span>
+                </a>
+                <a href="https://www.linkedin.com/in/kalkidan-getachew-bab252230" target="_blank" rel="noopener">
+                  <span>LinkedIn</span>
+                  <span>kalkidan-getachew ↗</span>
+                </a>
+                <a href="https://t.me/Chaos831" target="_blank" rel="noopener">
+                  <span>Telegram</span>
+                  <span>@Chaos831 ↗</span>
+                </a>
               </div>
             </div>
-            <ContactForm />
+            <div className="stamp">
+              AVAILABLE FOR
+              <br />
+              SELECTED ENGAGEMENTS
+              <div className="big">Open to work.</div>
+              <b>ADDIS ABABA · EAT (UTC+3)</b>
+              <br />
+              REMOTE · WORLDWIDE
+              <br />
+              RESPONSE TIME: SAME DAY
+            </div>
           </div>
         </section>
 
         <footer>
-          <span>
-            © MMXXVI KALKIDAN GETACHEW · <b>CHAOSDEV PRODUCTIONS</b>
-          </span>
-          <span>SHOT ON LOCATION IN ADDIS ABABA, ETHIOPIA</span>
+          <span>© 2026 Kalkidan Getachew · ChaosDev</span>
+          <span>Calm systems, chaotic range</span>
+          <span>Addis Ababa, ET</span>
         </footer>
       </main>
     </>

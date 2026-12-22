@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Casting Call: Kalkidan Getachew | Full-Stack Engineer",
+  title: "Kalkidan Getachew | Full-Stack Engineer",
   description:
-    "Casting call for a full-stack engineer: Kalkidan Getachew, Addis Ababa. Sole developer of Universal Cast, live on web and Google Play.",
+    "Kalkidan Getachew, full-stack engineer in Addis Ababa. Calm on the surface, chaos underneath: Flutter, NestJS, Next.js, Django. Builder of Universal Cast.",
 };
 
 export default function RootLayout({
