@@ -4,7 +4,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Kalkidan Getachew | Full-Stack Engineer",
   description:
-    "Kalkidan Getachew, full-stack engineer in Addis Ababa. Calm on the surface, chaos underneath: Flutter, NestJS, Next.js, Django. Builder of Universal Cast.",
+    "Kalkidan Getachew, full-stack engineer in Addis Ababa. Builder of Universal Cast, a casting platform live in East Africa.",
 };
 
 export default function RootLayout({
@@ -12,14 +12,6 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap"
-          rel="stylesheet"
-        />
-      </head>
       <body>{children}</body>
     </html>
   );
